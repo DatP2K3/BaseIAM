@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .email-container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .content {
+            padding: 40px 30px;
+        }
+        .otp-box {
+            background-color: #f8f9fa;
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin: 30px 0;
+        }
+        .otp-code {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+            letter-spacing: 8px;
+            font-family: 'Courier New', monospace;
+        }
+        .info-text {
+            color: #6c757d;
+            font-size: 14px;
+            line-align: 1.6;
+            margin: 15px 0;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .footer {
+            background-color: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #6c757d;
+            font-size: 12px;
+        }
+        .highlight {
+            color: #667eea;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <h1 th:text="${appName}">PDAI</h1>
+        </div>
+
+        <div class="content">
+            <h2 style="color: #333;">Mã OTP Đặt Lại Mật Khẩu</h2>
+
+            <p class="info-text">
+                Chào bạn,<br><br>
+                Bạn đã yêu cầu đặt lại mật khẩu cho tài khoản của mình.
+                Vui lòng sử dụng mã OTP bên dưới để hoàn tất quá trình:
+            </p>
+
+            <div class="otp-box">
+                <div style="color: #6c757d; font-size: 14px; margin-bottom: 10px;">MÃ OTP CỦA BẠN</div>
+                <div class="otp-code" th:text="${otp}">123456</div>
+                <div style="color: #6c757d; font-size: 12px; margin-top: 10px;">
+                    Mã có hiệu lực trong <span class="highlight" th:text="${expirationMinutes}">5</span> phút
+                </div>
+            </div>
+
+            <div class="warning">
+                <strong>⚠️ Lưu ý bảo mật:</strong>
+                <ul style="margin: 10px 0; padding-left: 20px;">
+                    <li>Không chia sẻ mã OTP này với bất kỳ ai</li>
+                    <li>Mã OTP chỉ sử dụng được một lần</li>
+                    <li>Nếu bạn không yêu cầu đặt lại mật khẩu, vui lòng bỏ qua email này</li>
+                </ul>
+            </div>
+
+            <p class="info-text">
+                Trân trọng,<br>
+                <strong th:text="${appName}">PDAI</strong> Team
+            </p>
+        </div>
+
+        <div class="footer">
+            <p>Email này được gửi tự động, vui lòng không trả lời.</p>
+            <p>&copy; 2026 <span th:text="${appName}">PDAI</span>. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>
+

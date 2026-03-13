@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="003-create-request-logs" author="pdai">
+        <createTable tableName="request_logs">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="method" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="path" type="VARCHAR(1024)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="query_string" type="VARCHAR(2048)"/>
+            <column name="status" type="INT"/>
+            <column name="request_body" type="TEXT"/>
+            <column name="response_body" type="TEXT"/>
+            <column name="client_ip" type="VARCHAR(64)"/>
+            <column name="client_device" type="VARCHAR(100)"/>
+            <column name="client_browser" type="VARCHAR(100)"/>
+            <column name="client_os" type="VARCHAR(100)"/>
+            <column name="user_agent" type="TEXT"/>
+            <column name="request_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="response_at" type="TIMESTAMP"/>
+            <column name="duration_ms" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>
+

@@ -1,0 +1,86 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/pdai
+    username: postgres
+    password: 14062003
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate  # Changed from update to validate - Liquibase handles schema
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        format_sql: true
+
+  # Liquibase Configuration
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    default-schema: public
+    liquibase-schema: public
+    drop-first: false
+
+  main:
+    allow-bean-definition-overriding: true
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME:testmailsender2k3@gmail.com}
+    password: ${MAIL_PASSWORD:uwifdbtmbhrymcfu}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  messages:
+    basename: i18n/messages
+    encoding: UTF-8
+    cache-duration: 3600
+  web:
+    locale: vi
+    locale-resolver: fixed
+
+server:
+  port: 8888
+  forward-headers-strategy: framework
+
+# Swagger/OpenAPI Configuration
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+    try-it-out-enabled: true
+    filter: true
+    doc-expansion: none
+  show-actuator: false
+  default-consumes-media-type: application/json
+  default-produces-media-type: application/json
+
+# App Configuration
+app:
+  name: WingMan
+  version: 1.0.0
+  description: PDAI
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+jwt:
+  key-store: keystore.jks
+  key-store-password: ${JWT_KEY_STORE_PASSWORD:@123Hello}
+  key-alias: viz
+  valid-duration: 3600
+  refreshable-duration: 36000
+
+redis:
+  host: localhost
+  port: 6379

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .email-container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .content {
+            padding: 40px 30px;
+        }
+        .welcome-icon {
+            text-align: center;
+            font-size: 60px;
+            margin: 20px 0;
+        }
+        .button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .button:hover {
+            opacity: 0.9;
+        }
+        .info-text {
+            color: #6c757d;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+        .footer {
+            background-color: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #6c757d;
+            font-size: 12px;
+        }
+        .highlight {
+            color: #667eea;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <h1 th:text="${appName}">PDAI</h1>
+        </div>
+
+        <div class="content">
+            <div class="welcome-icon">🎉</div>
+
+            <h2 style="color: #333; text-align: center;">Chào mừng bạn đến với <span th:text="${appName}">PDAI</span>!</h2>
+
+            <p class="info-text">
+                Xin chào <strong class="highlight" th:text="${userName}">User</strong>,<br><br>
+
+                Chúc mừng bạn đã đăng ký thành công tài khoản tại <strong th:text="${appName}">PDAI</strong>!
+                Chúng tôi rất vui mừng được chào đón bạn.
+            </p>
+
+            <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                <h3 style="color: #333; margin-top: 0;">Bạn có thể bắt đầu:</h3>
+                <ul class="info-text" style="margin: 0; padding-left: 20px;">
+                    <li>Khám phá các tính năng của chúng tôi</li>
+                    <li>Cập nhật thông tin cá nhân</li>
+                    <li>Kết nối với cộng đồng</li>
+                    <li>Trải nghiệm các dịch vụ độc đáo</li>
+                </ul>
+            </div>
+
+            <div style="text-align: center;">
+                <a href="#" class="button">Bắt Đầu Ngay</a>
+            </div>
+
+            <p class="info-text" style="margin-top: 30px;">
+                Nếu bạn có bất kỳ câu hỏi nào, đừng ngần ngại liên hệ với chúng tôi.<br><br>
+
+                Trân trọng,<br>
+                <strong th:text="${appName}">PDAI</strong> Team
+            </p>
+        </div>
+
+        <div class="footer">
+            <p>Email này được gửi tự động, vui lòng không trả lời.</p>
+            <p>&copy; 2026 <span th:text="${appName}">PDAI</span>. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>
+
